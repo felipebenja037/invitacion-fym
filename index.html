@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- =========================================
+         CONFIGURACIÓN GENERAL
+    ========================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f5f0e8">
+
+    <meta name="description" content="Felipe y Marianela - Nuestra invitación de matrimonio">
+
+    <title>Felipe & Marianela | Nuestra boda</title>
+
+
+    <!-- =========================================
+         FUENTES EXTERNAS
+    ========================================== -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================
+         HOJA DE ESTILOS
+         Archivo: carta.css
+    ========================================== -->
+
+    <link rel="stylesheet" href="carta.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         1. AUDIO DE LA INVITACIÓN
+    ========================================== -->
+
+    <audio
+        id="weddingAudio"
+        src="multimedia/casate-conmigo.mp3"
+        preload="auto"
+        loop>
+    </audio>
+
+
+
+    <!-- =========================================
+         2. PANTALLA INICIAL: SOBRE CERRADO
+    ========================================== -->
+
+    <section id="envelopeScreen" class="envelope-screen">
+
+        <div class="envelope-container">
+
+
+            <!-- =====================================
+                 SOBRE
+            ====================================== -->
+
+            <div class="envelope" id="envelope">
+
+
+                <!-- Parte posterior del sobre -->
+
+                <div class="envelope-back"></div>
+
+
+
+                <!-- =================================
+                     FOTOGRAFÍA QUE SALE DEL SOBRE
+                ================================== -->
+
+                <div class="photo-insert">
+
+                    <img
+                        class="inserted-photo"
+                        src="multimedia/foto1.jpg"
+                        alt="Felipe y Marianela"
+                    >
+
+                </div>
+
+
+
+                <!-- Parte frontal del sobre -->
+
+                <div class="envelope-front"></div>
+
+
+
+                <!-- Solapa superior del sobre -->
+
+                <div class="envelope-flap"></div>
+
+
+
+                <!-- =================================
+                     ESTAMPILLA CENTRAL
+                ================================== -->
+
+                <button
+                    type="button"
+                    id="openSeal"
+                    class="wax-seal"
+                    aria-label="Abrir invitación">
+
+                    <span class="seal-initials">F & M</span>
+
+                </button>
+
+
+            </div>
+
+
+
+            <!-- =====================================
+                 TEXTO DE BIENVENIDA
+            ====================================== -->
+
+            <div class="envelope-message">
+
+                <p class="envelope-small-text">
+                    UNA INVITACIÓN ESPECIAL
+                </p>
+
+                <h1>
+                    Felipe & Marianela
+                </h1>
+
+                <p class="envelope-date">
+                    23 · 12 · 2026
+                </p>
+</div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         3. CONTENIDO PRINCIPAL DE LA INVITACIÓN
+    ========================================== -->
+
+    <main id="invitationContent" class="invitation-content">
+
+
+
+        <!-- =====================================
+             3.1 PORTADA PRINCIPAL
+        ====================================== -->
+
+        <section class="hero-section">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+
+                <p class="section-eyebrow">
+                    CON LA ALEGRÍA DE COMPARTIR ESTE MOMENTO
+                </p>
+
+
+                <h1>
+
+                    Felipe
+
+                    <span>&</span>
+
+                    Marianela
+
+                </h1>
+
+
+                <div class="hero-divider"></div>
+
+
+                <p class="hero-subtitle">
+                    ¡Nos casamos!
+                </p>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             3.2 MENSAJE DE LOS NOVIOS
+        ====================================== -->
+
+        <section class="message-section">
+
+            <div class="section-container">
+
+
+                <h2>
+                    Una nueva historia comienza
+                </h2>
+
+
+                <div class="decorative-line"></div>
+
+
+                <p class="romantic-message">
+
+                    Hay momentos en la vida que merecen ser
+                    celebrados y recuerdos que queremos
+                    compartir con las personas importantes
+                    para nosotros.
+
+                </p>
+
+
+                <p class="romantic-message">
+
+                    Hoy queremos invitarte a ser parte de
+                    uno de los capítulos más especiales
+                    de nuestra historia.
+
+                </p>
+
+
+                <p class="signature">
+                    Con cariño, Felipe & Marianela
+                </p>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             3.3 CUENTA REGRESIVA
+        ====================================== -->
+
+        <section class="countdown-section">
+
+            <div class="section-container">
+
+
+                <h2>
+                    Cada vez falta menos
+                </h2>
+
+
+                <div class="countdown-container">
+
+
+                    <!-- Días -->
+
+                    <div class="countdown-item">
+
+                        <span id="days">00</span>
+
+                        <small>DÍAS</small>
+
+                    </div>
+
+
+
+                    <!-- Horas -->
+
+                    <div class="countdown-item">
+
+                        <span id="hours">00</span>
+
+                        <small>HORAS</small>
+
+                    </div>
+
+
+
+                    <!-- Minutos -->
+
+                    <div class="countdown-item">
+
+                        <span id="minutes">00</span>
+
+                        <small>MINUTOS</small>
+
+                    </div>
+
+
+
+                    <!-- Segundos -->
+
+                    <div class="countdown-item">
+
+                        <span id="seconds">00</span>
+
+                        <small>SEGUNDOS</small>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             3.4 GALERÍA FOTOGRÁFICA
+
+             foto1.jpg está reservada para el sobre.
+
+             Galería:
+             multimedia/foto2.jpg
+             multimedia/foto3.jpg
+        ====================================== -->
+
+        <section class="gallery-section">
+
+            <div class="section-container">
+
+                <h2>
+                    Nuestra historia
+                </h2>
+
+
+
+                <div class="gallery-grid">
+
+
+                    <!-- Fotografía 2 -->
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="multimedia/foto2.jpg"
+                            alt="Recuerdo de Felipe y Marianela"
+                        >
+
+                    </div>
+
+
+
+                    <!-- Fotografía 3 -->
+
+                    <div class="gallery-item">
+
+                        <img
+                            src="multimedia/foto3.jpg"
+                            alt="Recuerdo de Felipe y Marianela"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             3.5 DETALLES DE LA CEREMONIA
+        ====================================== -->
+
+        <section class="details-section">
+
+            <div class="section-container">
+
+
+                <h2>
+                    Nuestra ceremonia
+                </h2>
+
+
+                <div class="decorative-line"></div>
+
+
+
+                <!-- Información del matrimonio -->
+
+                <div class="event-card">
+
+
+                    <p class="event-label">
+                        FECHA
+                    </p>
+
+                    <h3>
+                        Miércoles 23 de diciembre
+                    </h3>
+
+
+
+                    <p class="event-label">
+                        HORA
+                    </p>
+
+                    <h3>
+                        12:30 horas
+                    </h3>
+
+
+
+                    <p class="event-label">
+                        LUGAR
+                    </p>
+
+                    <h3>
+                        Registro Civil
+                    </h3>
+
+
+                    <p class="event-address">
+                        Simón Bolívar 250
+                    </p>
+
+
+
+                    <!-- Enlace a Google Maps -->
+
+                    <a
+                        href="https://maps.app.goo.gl/SXo5mMUBDmonzfdh8?g_st=ac"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="location-button">
+
+                        Ver ubicación
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================
+             3.6 CIERRE DE LA INVITACIÓN
+        ====================================== -->
+
+        <section class="closing-section">
+
+            <div class="section-container">
+
+
+                <div class="decorative-line"></div>
+
+
+                <h2>
+                    Nos encantará compartir este día contigo
+                </h2>
+
+
+                <p>
+                    Gracias por ser parte de nuestra historia.
+                </p>
+
+
+                <h3>
+                    Felipe & Marianela
+                </h3>
+
+
+                <p class="closing-date">
+                    23 · 12 · 2026
+                </p>
+
+
+            </div>
+
+        </section>
+
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         4. BOTÓN DE CONTROL MUSICAL
+    ========================================== -->
+
+    <button
+        id="musicToggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Pausar música">
+
+        <span id="musicIcon">♫</span>
+
+    </button>
+
+
+    <!-- =========================================
+         5. ARCHIVO JAVASCRIPT
+    ========================================== -->
+
+    <script src="carta.js"></script>
+
+
+</body>
+
+</html>

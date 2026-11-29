@@ -1,0 +1,1347 @@
+
+/* =====================================================
+   INVITACIÓN DE MATRIMONIO
+   FELIPE & MARIANELA
+
+   Archivo: carta.css
+
+   ORGANIZACIÓN:
+
+   1. Variables y configuración general
+   2. Pantalla inicial del sobre
+   3. Diseño del sobre
+   4. Estampilla de cera
+   5. Fotografía emergente
+   6. Animaciones de apertura
+   7. Texto de bienvenida
+   8. Contenido principal
+   9. Portada
+   10. Mensaje de los novios
+   11. Cuenta regresiva
+   12. Galería fotográfica
+   13. Detalles de la ceremonia
+   14. Cierre de la invitación
+   15. Botón de música
+   16. Adaptación para móviles
+
+   CARPETA MULTIMEDIA:
+
+   multimedia/foto1.jpg
+   multimedia/foto2.jpg
+   multimedia/foto3.jpg
+   multimedia/casate-conmigo.mp3
+===================================================== */
+
+
+/* =====================================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+===================================================== */
+
+:root {
+
+    /* Colores principales */
+
+    --ivory: #f7f3ec;
+    --cream: #eee6d9;
+    --beige: #d8c6aa;
+
+    /* Tonalidades doradas */
+
+    --gold: #b99a65;
+    --dark-gold: #927344;
+
+    /* Colores complementarios */
+
+    --brown: #5c4b3b;
+    --text: #51483e;
+    --white: #ffffff;
+
+    /* Tipografías */
+
+    --font-title: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+}
+
+
+/* Restablecimiento general */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+
+/* Desplazamiento suave */
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+/* Configuración del documento */
+
+body {
+
+    background: var(--ivory);
+
+    color: var(--text);
+
+    font-family: var(--font-body);
+
+    overflow: hidden;
+
+}
+
+
+/* El desplazamiento se habilita después de abrir el sobre */
+
+body.invitation-open {
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+}
+
+
+/* Configuración de imágenes */
+
+img {
+
+    max-width: 100%;
+
+    display: block;
+
+}
+
+
+/* Configuración de botones */
+
+button {
+
+    font-family: inherit;
+
+}
+
+
+/* =====================================================
+   2. PANTALLA INICIAL DEL SOBRE
+===================================================== */
+
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #fffdf9 0%, #f4ede2 65%, #e9ddcc 100%);
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* El contenedor ocupa toda la pantalla: evita que el título empuje el sobre fuera del viewport. */
+.envelope-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+/* =====================================================
+   3. DISEÑO DEL SOBRE
+===================================================== */
+.envelope {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: min(460px, 86vw);
+    aspect-ratio: 1.55 / 1;
+    margin: 0;
+    perspective: 1200px;
+    isolation: isolate;
+    transform: translate(-50%, -50%) scale(.82);
+    transform-origin: center center;
+    transition: transform 1.7s cubic-bezier(.2,.75,.2,1);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 5px;
+    background: #e6d7c2;
+    box-shadow: 0 20px 50px rgba(77,59,38,.18);
+}
+
+/* La foto está dentro del sobre detrás del frente hasta que comienza el vuelo. */
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: 4px;
+    background: linear-gradient(145deg,#f2e8d9,#e4d4bd);
+    clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    z-index: 6;
+    background: linear-gradient(160deg,#f7eddf,#dfcdb4);
+    clip-path: polygon(0 0,100% 0,50% 100%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 1.25s cubic-bezier(.65,0,.35,1);
+    backface-visibility: visible;
+}
+
+/* =====================================================
+   4. SELLO DE LACRE
+===================================================== */
+
+.wax-seal {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    padding: 0;
+    border: 0;
+    border-radius: 43% 57% 48% 52% / 54% 44% 56% 46%;
+    transform: translate(-50%,-50%);
+    cursor: pointer;
+    color: #fff6e5;
+    background: radial-gradient(circle at 35% 30%,#e4c88f,#b28b4f 55%,#80613b);
+    box-shadow: 0 5px 12px rgba(67,48,25,.25),inset 0 2px 5px rgba(255,255,255,.35),inset 0 -5px 10px rgba(63,42,19,.25);
+}
+
+.wax-seal::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255,245,220,.4);
+    border-radius: 46% 54% 48% 52% / 52% 45% 55% 48%;
+    pointer-events: none;
+}
+
+.wax-seal:hover {
+    box-shadow: 0 9px 20px rgba(67,48,25,.3),inset 0 2px 5px rgba(255,255,255,.35);
+}
+
+.seal-initials {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-title);
+    font-size: 29px;
+    font-weight: 600;
+    letter-spacing: -1px;
+}
+
+/* =====================================================
+   5. FOTOGRAFÍA QUE SALE DESDE EL INTERIOR
+===================================================== */
+
+.photo-insert {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    width: min(278px, 80vw, 40vh);
+    aspect-ratio: 3 / 4;
+    padding: 3px;
+    overflow: hidden;
+    background: #fffdf9;
+    border: 1px solid rgba(185,154,101,.32);
+    box-shadow: 0 18px 42px rgba(65,48,30,.24);
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transform: translate(-50%,-50%) scale(.24) rotate(0deg);
+    transform-origin: center center;
+}
+
+.inserted-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #fffdf9;
+}
+
+/* =====================================================
+   6. SECUENCIA DE APERTURA
+===================================================== */
+
+.envelope.opening {
+    transform: translate(-50%, -50%) scale(1.18);
+}
+
+.envelope.opening .wax-seal {
+    animation: sealSpin .95s ease-in forwards;
+}
+
+.envelope.flap-open .envelope-flap {
+    transform: rotateX(180deg);
+    pointer-events: none;
+}
+
+/* Solo al despegar la foto pasa al frente del sobre. Empieza en su centro real. */
+.envelope.photo-flight .photo-insert {
+    z-index: 8;
+    animation: photoArc 2.25s cubic-bezier(.2,.72,.2,1) forwards;
+}
+
+@keyframes sealSpin {
+    0% { transform: translate(-50%,-50%) rotate(0deg) scale(1); opacity: 1; }
+    65% { transform: translate(-50%,-50%) rotate(300deg) scale(1.12); opacity: 1; }
+    100% { transform: translate(-50%,-50%) rotate(540deg) scale(.2); opacity: 0; }
+}
+
+/* El sobre está centrado al 48% de la pantalla. El arco termina 18vh más arriba,
+   dejando la foto completa dentro del viewport y centrada horizontalmente. */
+@keyframes photoArc {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%)
+            translate(0,10px)
+            scale(.24)
+            rotate(0deg);
+    }
+
+    22% {
+        opacity: 1;
+        transform: translate(-50%,-50%)
+            translate(-24px,-45px)
+            scale(.48)
+            rotate(-9deg);
+    }
+
+    48% {
+        opacity: 1;
+        transform: translate(-50%,-50%)
+            translate(28px,-75px)
+            scale(.72)
+            rotate(9deg);
+    }
+
+    72% {
+        opacity: 1;
+        transform: translate(-50%,-50%)
+            translate(-10px,-95px)
+            scale(.90)
+            rotate(-4deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%,-50%)
+            translate(0,-10px)
+            scale(1.16)
+            rotate(0deg);
+    }
+}
+
+/* =====================================================
+   7. TEXTO DE BIENVENIDA
+===================================================== */
+
+.envelope-message {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(95px, 11vh, 125px);
+    width: min(92vw, 650px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--brown);
+    transform: translateX(-50%);
+}
+
+
+/* Texto superior */
+
+.envelope-small-text {
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 10px;
+
+    color: var(--dark-gold);
+
+}
+
+
+/* Nombres de los novios */
+
+.envelope-message h1 {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(38px, 7vw, 56px);
+
+    font-weight: 500;
+
+}
+
+
+/* Fecha */
+
+.envelope-date {
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    margin-top: 10px;
+
+}
+
+
+
+
+/* =====================================================
+   8. CONTENIDO PRINCIPAL DE LA INVITACIÓN
+===================================================== */
+
+.invitation-content {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: opacity 1.2s ease;
+
+}
+
+
+/* Se muestra después de abrir el sobre */
+
+.invitation-content.visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+
+/* =====================================================
+   9. PORTADA PRINCIPAL
+
+   Fondo:
+   multimedia/foto2.jpg
+
+   La fotografía se carga desde esta hoja CSS.
+===================================================== */
+.hero-section {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 50px 20px;
+
+    background:
+        linear-gradient(
+            rgba(247,243,236,.70),
+            rgba(247,243,236,.85)
+        ),
+        url("multimedia/foto2.jpg") center / cover no-repeat;
+
+}
+
+
+/* Capa de superposición */
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(247,243,236,.10);
+
+}
+
+
+/* Contenido de portada */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 800px;
+
+}
+
+
+/* Texto de bienvenida de la portada */
+
+.section-eyebrow {
+    display: inline-block;
+
+    font-family: var(--font-body);
+    font-size: clamp(13px, 1.2vw, 16px);
+    font-weight: 600;
+
+    letter-spacing: 3px;
+    line-height: 1.8;
+
+    color: #594633;
+
+    background: rgba(255, 252, 245, 0.82);
+
+    padding: 9px 18px;
+    border-radius: 3px;
+
+    text-shadow: 0 1px 1px rgba(255,255,255,.65);
+
+    box-shadow: 0 2px 12px rgba(65, 48, 30, .08);
+
+    margin-bottom: 25px;
+}
+
+
+/* Nombres de los novios */
+
+.hero-content h1 {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(65px, 12vw, 115px);
+
+    line-height: .9;
+
+    font-weight: 400;
+
+    color: var(--brown);
+
+}
+
+
+/* Símbolo & */
+
+.hero-content h1 span {
+
+    display: block;
+
+    font-size: .55em;
+
+    color: var(--gold);
+
+    margin: 12px 0;
+
+}
+
+
+/* Separador */
+
+.hero-divider {
+
+    width: 80px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 35px auto;
+
+}
+
+
+/* Texto ¡Nos casamos! */
+
+.hero-subtitle {
+
+    font-family: var(--font-title);
+
+    font-size: 34px;
+
+    font-style: italic;
+
+}
+
+
+/* Fecha de la boda */
+
+.hero-date {
+
+    margin-top: 18px;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+}
+
+
+/* =====================================================
+   10. SECCIONES GENERALES Y MENSAJE
+===================================================== */
+
+
+/* Contenedor central de las secciones */
+
+.section-container {
+
+    width: min(1100px, 90%);
+
+    margin: auto;
+
+    text-align: center;
+
+}
+
+
+/* Espaciado de las secciones */
+
+.message-section,
+.countdown-section,
+.gallery-section,
+.details-section,
+.closing-section {
+
+    padding: 110px 20px;
+
+}
+
+
+/* Títulos principales */
+
+.message-section h2,
+.countdown-section h2,
+.gallery-section h2,
+.details-section h2 {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(38px, 6vw, 58px);
+
+    font-weight: 400;
+
+    color: var(--brown);
+
+}
+
+
+/* Línea decorativa */
+
+.decorative-line {
+
+    width: 60px;
+
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 28px auto;
+
+}
+
+
+/* Mensajes románticos */
+
+.romantic-message {
+
+    max-width: 650px;
+
+    margin: 20px auto;
+
+    font-size: 14px;
+
+    line-height: 2.2;
+
+    font-weight: 300;
+
+}
+
+
+/* Firma */
+
+.signature {
+
+    font-family: var(--font-title);
+
+    font-size: 30px;
+
+    font-style: italic;
+
+    color: var(--dark-gold);
+
+    margin-top: 40px;
+
+}
+
+
+/* =====================================================
+   11. CUENTA REGRESIVA
+===================================================== */
+
+.countdown-section {
+
+    background: #eee6da;
+
+}
+
+
+/* Contenedor de los cuatro indicadores */
+
+.countdown-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 35px;
+
+    margin-top: 55px;
+
+}
+
+
+/* Cada indicador */
+
+.countdown-item {
+
+    min-width: 100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+
+/* Números */
+
+.countdown-item span {
+
+    font-family: var(--font-title);
+
+    font-size: 60px;
+
+    color: var(--dark-gold);
+
+}
+
+
+/* Etiquetas */
+
+.countdown-item small {
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    margin-top: 8px;
+
+}
+
+
+/* =====================================================
+   12. GALERÍA FOTOGRÁFICA
+   Imágenes:
+   multimedia/foto2.jpg
+   multimedia/foto3.jpg
+===================================================== */
+
+/* =====================================================
+   12. GALERÍA FOTOGRÁFICA
+   Estilo editorial: fotografías impresas y superpuestas
+===================================================== */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 38px;
+
+    margin: 65px auto 25px;
+    max-width: 900px;
+
+    align-items: center;
+    perspective: 1200px;
+}
+
+/* Marco exterior de cada fotografía */
+.gallery-item {
+    position: relative;
+    isolation: isolate;
+
+    overflow: visible;
+    aspect-ratio: 4 / 5;
+
+    padding: 11px;
+    background: linear-gradient(
+        145deg,
+        #fffefa 0%,
+        #f8f2e8 100%
+    );
+
+    border: 1px solid rgba(185,154,101,.35);
+
+    box-shadow:
+        0 5px 12px rgba(65,48,30,.07),
+        0 18px 35px rgba(65,48,30,.13),
+        0 35px 55px rgba(65,48,30,.06);
+
+    transition:
+        transform .65s cubic-bezier(.2,.75,.2,1),
+        box-shadow .65s ease;
+}
+
+/* Inclinación sutil para dar personalidad */
+.gallery-item:nth-child(1) {
+    transform: rotate(-1.8deg) translateY(5px);
+}
+
+.gallery-item:nth-child(2) {
+    transform: rotate(1.8deg) translateY(-5px);
+}
+
+/* Borde interior */
+.gallery-item::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid rgba(185,154,101,.16);
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Luz cálida sobre la fotografía */
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 11px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,248,232,.10),
+        transparent 45%,
+        rgba(75,48,25,.08)
+    );
+
+    opacity: .7;
+    pointer-events: none;
+    z-index: 1;
+
+    transition: opacity .5s ease;
+}
+
+/* Fotografía */
+.gallery-item img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: saturate(1.06) contrast(1.02);
+
+    transition:
+        transform .8s cubic-bezier(.2,.75,.2,1),
+        filter .6s ease;
+}
+
+/* Interacción al pasar el cursor */
+.gallery-item:hover {
+    z-index: 5;
+
+    transform: rotate(0deg) translateY(-12px) scale(1.025);
+
+    box-shadow:
+        0 10px 20px rgba(65,48,30,.10),
+        0 28px 55px rgba(65,48,30,.20),
+        0 45px 70px rgba(65,48,30,.08);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.055);
+    filter: saturate(1.14) contrast(1.04);
+}
+
+.gallery-item:hover::after {
+    opacity: .2;
+}
+
+/* Evitar movimientos innecesarios */
+@media (prefers-reduced-motion: reduce) {
+    .gallery-item,
+    .gallery-item img,
+    .gallery-item::after {
+        transition: none;
+    }
+}
+
+/* =====================================================
+   13. DETALLES DE LA CEREMONIA
+===================================================== */
+
+.details-section {
+
+    background: #f1e9dc;
+
+}
+
+
+/* Tarjeta de información */
+
+.event-card {
+
+    max-width: 550px;
+
+    margin: 45px auto 0;
+
+    padding: 50px 25px;
+
+    background: rgba(255,255,255,.65);
+
+    border: 1px solid rgba(185,154,101,.35);
+
+}
+
+
+/* Etiquetas */
+
+.event-label {
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: var(--dark-gold);
+
+    margin-top: 30px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* Información */
+
+.event-card h3 {
+
+    font-family: var(--font-title);
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+}
+
+
+/* Dirección */
+
+.event-address {
+
+    font-size: 13px;
+
+    margin-top: 10px;
+
+}
+
+
+/* Botón de ubicación */
+
+.location-button {
+
+    display: inline-block;
+
+    margin-top: 35px;
+
+    padding: 14px 30px;
+
+    text-decoration: none;
+
+    color: white;
+
+    background: var(--dark-gold);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    transition: background .3s ease;
+
+}
+
+
+/* Efecto del botón */
+
+.location-button:hover {
+
+    background: var(--brown);
+
+}
+
+
+/* =====================================================
+   14. CIERRE DE LA INVITACIÓN
+===================================================== */
+
+.closing-section {
+
+    background: var(--ivory);
+
+}
+
+
+/* Título final */
+
+.closing-section h2 {
+
+    font-family: var(--font-title);
+
+    font-size: clamp(35px, 6vw, 55px);
+
+    font-weight: 400;
+
+    max-width: 650px;
+
+    margin: auto;
+
+}
+
+
+/* Texto final */
+
+.closing-section p {
+
+    margin-top: 25px;
+
+    font-size: 13px;
+
+    line-height: 2;
+
+}
+
+
+/* Firma final */
+
+.closing-section h3 {
+
+    font-family: var(--font-title);
+
+    font-size: 40px;
+
+    font-weight: 500;
+
+    margin-top: 40px;
+
+    color: var(--dark-gold);
+
+}
+
+
+/* Fecha final */
+
+.closing-date {
+
+    letter-spacing: 4px;
+
+}
+
+
+/* =====================================================
+   15. BOTÓN DE CONTROL MUSICAL
+===================================================== */
+
+.music-toggle {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    width: 48px;
+
+    height: 48px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 50%;
+
+    background: var(--ivory);
+
+    color: var(--dark-gold);
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: all .3s ease;
+
+}
+
+
+/* Aparece después de abrir la invitación */
+
+body.invitation-open .music-toggle {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+
+/* Efecto del botón musical */
+
+.music-toggle:hover {
+
+    transform: scale(1.08);
+
+    background: var(--gold);
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   16. ADAPTACIÓN A DISPOSITIVOS MÓVILES
+===================================================== */
+
+@media (max-width: 700px) {
+
+
+    /* Sobre y fotografía: proporciones ampliadas y seguras en móviles. */
+    .envelope {
+        top: 43%;
+        width: min(410px, 88vw);
+    }
+
+    .envelope.opening {
+        transform: translate(-50%,-50%) scale(1.10);
+    }
+
+    .photo-insert {
+        width: min(370px, 90vw, 42vh);
+    }
+
+    @keyframes photoArc {
+        0% {
+            opacity: 0;
+            transform: translate(-50%,-50%) translate(0,10px) scale(.24) rotate(0deg);
+        }
+        22% {
+            opacity: 1;
+            transform: translate(-50%,-50%) translate(-18px,-30px) scale(.52) rotate(-8deg);
+        }
+        48% {
+            opacity: 1;
+            transform: translate(-50%,-50%) translate(20px,-55px) scale(.76) rotate(8deg);
+        }
+        72% {
+            opacity: 1;
+            transform: translate(-50%,-50%) translate(-8px,-68px) scale(.94) rotate(-3deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-50%,-50%) translate(0, -15px) scale(0.96) rotate(0deg);
+        }
+    }
+
+    .envelope-message {
+        bottom: clamp(65px, 8vh, 90px);
+    }
+
+    .envelope-message h1 {
+        font-size: clamp(34px, 9vw, 46px);
+    }
+
+    .envelope-small-text {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .envelope-date {
+        font-size: 11px;
+    }
+
+    /* Portada */
+    .hero-section {
+
+        min-height: 85vh;
+
+    }
+
+
+    /* Galería */
+
+    .gallery-grid {
+
+        grid-template-columns: 1fr;
+
+        max-width: 430px;
+
+        margin-left: auto;
+
+        margin-right: auto;
+
+    }
+
+
+    .gallery-item {
+
+        aspect-ratio: 4 / 5;
+
+    }
+
+
+    /* Cuenta regresiva */
+
+    .countdown-container {
+
+        gap: 25px;
+
+    }
+
+
+    .countdown-item {
+
+        min-width: 75px;
+
+    }
+
+
+    .countdown-item span {
+
+        font-size: 45px;
+
+    }
+
+
+    /* Espaciado general */
+
+    .message-section,
+    .countdown-section,
+    .gallery-section,
+    .details-section,
+    .closing-section {
+
+        padding: 80px 20px;
+
+    }
+
+
+    /* Tarjeta de ceremonia */
+
+    .event-card {
+
+        padding: 35px 15px;
+
+    }
+
+
+    /* Botón musical */
+
+    .music-toggle {
+
+        right: 15px;
+
+        bottom: 15px;
+
+    }
+
+}
+
+
+/* =====================================================
+   17. AJUSTES PARA PANTALLAS PEQUEÑAS
+===================================================== */
+
+@media (max-width: 380px) {
+
+
+    .envelope {
+        top: 42%;
+        width: 84vw;
+    }
+
+    .envelope.opening {
+        transform: translate(-50%,-50%) scale(1.06);
+    }
+
+    .photo-insert {
+        width: min(82vw, 38vh);
+    }
+
+    .envelope-message {
+        bottom: 60px;
+    }
+
+    .envelope-message h1 {
+        font-size: 34px;
+    }
+
+    .countdown-container {
+
+        gap: 15px;
+
+    }
+
+
+    .countdown-item {
+
+        min-width: 65px;
+
+    }
+
+}
+
+/* =====================================================
+   FIN DE CARTA.CSS
+===================================================== */
